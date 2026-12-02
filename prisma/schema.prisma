@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// یک شرکت‌کننده = یک نام = یک دستگاه = یک IP (ثبت‌نام یک‌بار برای همیشه)
+model Participant {
+  id          String   @id @default(cuid())
+  // نام نرمال‌شده (یکتا، بدون حساسیت به فاصله/حروف عربی)
+  name        String   @unique
+  // نام به همان شکلی که کاربر وارد کرده (برای نمایش)
+  nameDisplay String
+  fingerprint String   @unique // اثر انگشت دستگاه
+  ip          String // IP ثبت‌نام (برای محدودیت)
+  token       String   @unique // کلید نشست شخصی
+  joinOrder   Int // ترتیب ثبت‌نام → مبنای تخصیص متن‌ها
+  createdAt   DateTime @default(now())
+  lastSeenAt  DateTime @default(now())
+  attempts    Attempt[]
+}
+
+// یک تلاش در هر روز (امتیاز ۰ تا ۶) — شروع تلاش سمت سرور ثبت می‌شود تا زمان قابل دستکاری نباشد
+model Attempt {
+  id            String      @id @default(cuid())
+  participantId String
+  day           Int // 1..7
+  startedAt     DateTime    @default(now()) // زمان شروع چالش (سمت سرور)
+  submittedAt   DateTime? // زمان ثبت نهایی (null = در جریان است)
+  score         Int? // 0..6
+  similarity    Float? // شباهت تایپ با متن اصلی (0..1)
+  elapsedMs     Int? // مدت تلاش (برای Tie-break)
+  typedLen      Int? // طول متن تایپ‌شده
+  participant   Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+
+  @@unique([participantId, day])
+  @@index([day])
+}
