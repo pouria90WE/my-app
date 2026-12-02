@@ -142,7 +142,7 @@ export default function Leaderboard({ board, myName, onRefresh, refreshing }: Le
                               {rankIcon(row.rank)}
                             </span>
                           </TableCell>
-                          <TableCell className="max-w-[180px] truncate font-bold" title={row.name}>
+                          <TableCell className="max-w-[180px] truncate font-mono font-bold tracking-wider" dir="ltr" title={row.name}>
                             {row.name}
                             {mine && <span className="mr-1.5 text-[10px] text-gold-deep">(شما)</span>}
                           </TableCell>

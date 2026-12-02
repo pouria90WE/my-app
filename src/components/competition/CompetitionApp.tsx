@@ -214,6 +214,9 @@ export default function CompetitionApp() {
                     className="rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-bold text-white ring-1 ring-white/20 backdrop-blur-sm"
                   >
                     سلام، {session.participant.name}
+                    <span className="mr-2 font-mono tracking-wider text-gold" dir="ltr">
+                      کد شما: {session.participant.code}
+                    </span>
                   </motion.span>
                 )}
               </div>
@@ -404,7 +407,7 @@ export default function CompetitionApp() {
 
             <Leaderboard
               board={board}
-              myName={session?.participant.name}
+              myName={session?.participant.code}
               onRefresh={() => void refreshBoard()}
               refreshing={refreshingBoard}
             />

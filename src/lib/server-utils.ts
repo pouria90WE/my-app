@@ -1,4 +1,5 @@
 import { Prisma } from "@prisma/client";
+import { createHash } from "crypto";
 
 /** استخراج IP کاربر از هدرهای درخواست (پشت گِیت‌وی/Caddy) */
 export function clientIp(req: Request): string {
@@ -46,4 +47,17 @@ export function isUniqueViolation(e: unknown): boolean {
 
 export function jsonError(error: string, status: number, code?: string) {
   return Response.json({ error, ...(code ? { code } : {}) }, { status });
+}
+
+/**
+ * کد عمومی هر شرکت‌کننده (مثل K7M2QX) — در لیدربرد به‌جای نام واقعی نشان داده می‌شود.
+ * از روی شناسه‌ی داخلی ساخته می‌شود و قابل برگشت به نام نیست.
+ */
+export function publicCode(id: string): string {
+  const alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"; // بدون حروف/اعداد شبیه هم (O/0, I/1)
+  const secret = process.env.ADMIN_PASSWORD || "change-me";
+  const hash = createHash("sha256").update(`${secret}:${id}`).digest();
+  let out = "";
+  for (let i = 0; i < 6; i++) out += alphabet[hash[i] % alphabet.length];
+  return out;
 }

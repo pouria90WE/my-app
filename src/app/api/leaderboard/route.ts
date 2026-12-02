@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { finalizeExpiredAttempts } from "@/lib/competition-server";
 import { TOTAL_DAYS } from "@/lib/competition";
+import { publicCode } from "@/lib/server-utils";
 import type { LeaderRow } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -25,7 +26,7 @@ export async function GET() {
       attemptsCount += 1;
     }
     return {
-      name: p.nameDisplay,
+      name: publicCode(p.id), // فقط کد؛ نام واقعی عمومی نیست
       total,
       perDay,
       totalElapsedMs,

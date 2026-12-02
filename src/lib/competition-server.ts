@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { publicCode } from "@/lib/server-utils";
 import {
   ATTEMPT_LIMIT_MS,
   COMPETITION_END_UTC,
@@ -66,6 +67,7 @@ export function toSessionPayload(p: ParticipantWithAttempts, count: number): Ses
     token: p.token,
     participant: {
       name: p.nameDisplay,
+      code: publicCode(p.id),
       joinOrder: p.joinOrder,
       createdAt: p.createdAt.toISOString(),
     },

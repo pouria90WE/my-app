@@ -23,6 +23,8 @@ export interface SessionPayload {
   token: string;
   participant: {
     name: string;
+    /** کد عمومی که دیگران در لیدربرد می‌بینند */
+    code: string;
     joinOrder: number;
     createdAt: string;
   };
