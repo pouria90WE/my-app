@@ -1,0 +1,273 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------- فونت وزیرمتن (لوکال) ---------- */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Vazirmatn", Tahoma, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* رنگ‌های اختصاصی مسابقه */
+@theme {
+  --color-gold: #d8b66a;
+  --color-gold-deep: #a9893f;
+  --color-gold-soft: #f5ecd7;
+  --color-pine: #173b32;
+  --color-pine-2: #28604d;
+  --color-pine-3: #3b7d63;
+  --color-parch: #f7f4e9;
+}
+
+:root {
+  --radius: 1rem;
+  --background: #f2f4ee;
+  --foreground: #1f322b;
+  --card: #ffffff;
+  --card-foreground: #1f322b;
+  --popover: #ffffff;
+  --popover-foreground: #1f322b;
+  --primary: #173b32;
+  --primary-foreground: #f7f3e6;
+  --secondary: #edf1ea;
+  --secondary-foreground: #173b32;
+  --muted: #eef1ea;
+  --muted-foreground: #66756c;
+  --accent: #e6efe6;
+  --accent-foreground: #173b32;
+  --destructive: #b23b31;
+  --destructive-foreground: #ffffff;
+  --border: #dbe3d4;
+  --input: #ccd8c8;
+  --ring: #2c6650;
+  --chart-1: #28604d;
+  --chart-2: #d8b66a;
+  --chart-3: #3b7d63;
+  --chart-4: #a9893f;
+  --chart-5: #173b32;
+  --sidebar: #f7f6f1;
+  --sidebar-foreground: #1f322b;
+  --sidebar-primary: #173b32;
+  --sidebar-primary-foreground: #f7f3e6;
+  --sidebar-accent: #e6efe6;
+  --sidebar-accent-foreground: #173b32;
+  --sidebar-border: #dbe3d4;
+  --sidebar-ring: #2c6650;
+}
+
+.dark {
+  --background: #0f1d18;
+  --foreground: #e8efe8;
+  --card: #14241e;
+  --card-foreground: #e8efe8;
+  --popover: #14241e;
+  --popover-foreground: #e8efe8;
+  --primary: #d8b66a;
+  --primary-foreground: #12281f;
+  --secondary: #1c2f27;
+  --secondary-foreground: #e8efe8;
+  --muted: #1c2f27;
+  --muted-foreground: #9aab9f;
+  --accent: #1c2f27;
+  --accent-foreground: #e8efe8;
+  --destructive: #e06c5f;
+  --destructive-foreground: #12281f;
+  --border: #24382f;
+  --input: #2c4237;
+  --ring: #d8b66a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: rgba(216, 182, 106, 0.4);
+  }
+}
+
+@layer utilities {
+  .no-select {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .custom-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .custom-scroll::-webkit-scrollbar-thumb {
+    background: #c3d0bf;
+    border-radius: 999px;
+  }
+  .custom-scroll::-webkit-scrollbar-thumb:hover {
+    background: #a5b6a1;
+  }
+  .custom-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .footer-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* ---------- انیمیشن‌های جاذبه‌ای ---------- */
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(34px, -26px) scale(1.12);
+  }
+  66% {
+    transform: translate(-26px, 20px) scale(0.94);
+  }
+}
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes shimmer-x {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+@keyframes pop-in {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes ring-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(216, 182, 106, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgba(216, 182, 106, 0);
+  }
+}
+@keyframes ticker-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@layer utilities {
+  .animate-aurora {
+    animation: aurora 16s ease-in-out infinite;
+  }
+  .animate-float-y {
+    animation: float-y 5.5s ease-in-out infinite;
+  }
+  .animate-pop-in {
+    animation: pop-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .animate-ring-pulse {
+    animation: ring-pulse 1.8s ease-out infinite;
+  }
+  .animate-ticker-blink {
+    animation: ticker-blink 1s ease-in-out infinite;
+  }
+  .gold-shimmer {
+    background: linear-gradient(90deg, #a9893f, #d8b66a, #f5e5b8, #d8b66a, #a9893f);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer-x 6s linear infinite;
+  }
+}
