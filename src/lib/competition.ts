@@ -18,8 +18,8 @@ export const COMPETITION_END_UTC = COMPETITION_START_UTC + TOTAL_DAYS * DAY_MS;
 /** برچسب رسمی زمان انتشار/شروع مسابقه */
 export const START_LABEL_FA = "پنج‌شنبه ۱۲ آذر ۱۴۰۵ — ساعت ۶:۰۰ صبح";
 
-/** مهلت هر تلاش روزانه: ۴ دقیقه (پس از آن ثبت خودکار انجام می‌شود) */
-export const ATTEMPT_LIMIT_MS = 4 * 60 * 1000;
+/** مهلت هر تلاش روزانه: ۳۵ ثانیه (پس از آن ثبت خودکار انجام می‌شود) */
+export const ATTEMPT_LIMIT_MS = 35 * 1000;
 
 /** ضریب ارفاق شبکه برای ثبت نهایی بعد از اتمام زمان */
 export const SUBMIT_GRACE_MS = 15 * 1000;

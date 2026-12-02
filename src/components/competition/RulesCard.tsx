@@ -37,7 +37,7 @@ export default function RulesCard({ comp }: { comp: CompetitionInfo | null }) {
       icon: <Gauge className="h-4 w-4" />,
       text: (
         <>
-          حداکثر امتیاز هر روز <b>۶</b> است؛ امتیاز بر اساس «شباهت تایپ شما با متن اصلی»: ۹۷٪+ ← ۶ امتیاز، ۹۰٪+ ← ۵،
+          حداکثر امتیاز هر روز <b>۶</b> است؛ امتیاز بر اساس «دقت تایپ شما در همان بخشی که تایپ کرده‌اید» (برای امتیاز کامل حداقل ۷۰ نویسه لازم است): ۹۷٪+ ← ۶ امتیاز، ۹۰٪+ ← ۵،
           ۸۰٪+ ← ۴، ۶۵٪+ ← ۳، ۴۵٪+ ← ۲، ۲۵٪+ ← ۱.
         </>
       ),
@@ -46,8 +46,8 @@ export default function RulesCard({ comp }: { comp: CompetitionInfo | null }) {
       icon: <Timer className="h-4 w-4" />,
       text: (
         <>
-          هر روز فقط <b>یک تلاش</b> با مهلت {faDigits(Math.round(comp?.attemptLimitMs ?? ATTEMPT_LIMIT_MS) / 60000)}{" "}
-          دقیقه دارید؛ پس از اتمام زمان، تایپ‌شده به‌صورت خودکار ثبت می‌شود و امتیاز <b>قطعی</b> است.
+          هر روز فقط <b>یک تلاش</b> با مهلت {faDigits(Math.round((comp?.attemptLimitMs ?? ATTEMPT_LIMIT_MS) / 1000))}{" "}
+          ثانیه دارید؛ پس از اتمام زمان، تایپ‌شده به‌صورت خودکار ثبت می‌شود و امتیاز <b>قطعی</b> است.
         </>
       ),
     },

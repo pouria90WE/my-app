@@ -43,7 +43,7 @@ interface ChallengeCardProps {
 
 type RunState = "idle" | "running" | "sending" | "done";
 
-const LIMIT = 4 * 60 * 1000;
+const LIMIT = 35 * 1000;
 const RING_R = 56;
 const RING_C = 2 * Math.PI * RING_R;
 
@@ -214,7 +214,7 @@ export default function ChallengeCard({
   async function start() {
     if (starting || state !== "idle") return;
     const ok = window.confirm(
-      "با شروع چالش، تایمر ۴ دقیقه‌ای اجرا می‌شود و متن اختصاصی شما نمایش داده می‌شود.\nفقط یک تلاش داری؛ آماده‌ای؟"
+      "با شروع چالش، تایمر ۳۵ ثانیه‌ای اجرا می‌شود و متن اختصاصی شما نمایش داده می‌شود.\nفقط یک تلاش داری؛ آماده‌ای؟"
     );
     if (!ok) return;
     setStarting(true);
@@ -258,7 +258,7 @@ export default function ChallengeCard({
   const prefix = useMemo(() => (text ? livePrefixCount(typed, text) : 0), [typed, text]);
   const targetLen = useMemo(() => (text ? livePrefixCount(text, text) : 0), [text]);
   const progress = targetLen > 0 ? Math.min(100, Math.round((prefix / targetLen) * 100)) : 0;
-  const urgent = remaining < 30_000 && state === "running";
+  const urgent = remaining < 10_000 && state === "running";
   const sending = state === "sending";
   const elapsedMs = startedAt ? Math.min(Math.max(0, now - startedAt), comp.attemptLimitMs) : 0;
   const cpm = elapsedMs > 8000 ? Math.round((prefix / (elapsedMs / 60_000)) * 10) / 10 : 0;
@@ -413,7 +413,7 @@ export default function ChallengeCard({
             </li>
             <li className="flex items-start gap-2">
               <AlarmClock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-pine-3" />
-              مهلت تایپ: <b>۴ دقیقه</b> — پس از پایان، ثبت خودکار انجام می‌شود.
+              مهلت تایپ: <b>۳۵ ثانیه</b> — پس از پایان، ثبت خودکار انجام می‌شود.
             </li>
             <li className="flex items-start gap-2">
               <CheckCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-pine-3" />
@@ -433,7 +433,7 @@ export default function ChallengeCard({
               className="mt-4 h-13 w-full rounded-2xl bg-pine py-3 text-[15px] font-extrabold text-gold shadow-lg hover:bg-pine-2"
             >
               {starting ? <Loader2 className="h-5 w-5 animate-spin" /> : <Flag className="h-5 w-5" />}
-              {starting ? "در حال آماده‌سازی..." : "شروع چالش (۴ دقیقه فرصت)"}
+              {starting ? "در حال آماده‌سازی..." : "شروع چالش (۳۵ ثانیه فرصت)"}
             </Button>
           </motion.div>
         </div>
@@ -521,7 +521,7 @@ export default function ChallengeCard({
                 </Button>
               </motion.div>
               <p className="mt-2 text-center text-[11px] text-muted-foreground">
-                پس از پایان ۴ دقیقه، تایپ‌شده به‌صورت خودکار ثبت می‌شود.
+                پس از پایان ۳۵ ثانیه، تایپ‌شده به‌صورت خودکار ثبت می‌شود.
               </p>
             </>
           )}

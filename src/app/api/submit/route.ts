@@ -1,7 +1,7 @@
 import { db } from "@/lib/db";
 import { attemptToDTO, finalizeExpiredAttempts } from "@/lib/competition-server";
 import { ATTEMPT_LIMIT_MS, SUBMIT_GRACE_MS, TOTAL_DAYS, getDayNumber, textIndexFor } from "@/lib/competition";
-import { scoreFromSimilarity, similarity } from "@/lib/scoring";
+import { prefixSimilarity, scoreFromSimilarity } from "@/lib/scoring";
 import { jsonError } from "@/lib/server-utils";
 import { TEXTS } from "@/lib/texts";
 import { z } from "zod";
@@ -55,7 +55,7 @@ export async function POST(req: Request) {
 
   const target = TEXTS[textIndexFor(participant.joinOrder, day)];
   const typed = parsed.data.typed.slice(0, 6000);
-  const sim = similarity(typed, target);
+  const sim = prefixSimilarity(typed, target);
   const score = scoreFromSimilarity(sim);
   const elapsedMs = Math.min(Math.max(rawElapsed, 1000), ATTEMPT_LIMIT_MS);
 

@@ -63,3 +63,25 @@ export function scoreFromSimilarity(sim: number): number {
   if (sim >= 0.25) return 1;
   return 0;
 }
+
+/**
+ * حداقل تعداد نویسه‌ای که برای گرفتن امتیاز کامل باید تایپ شود (برای مهلت ۳۵ ثانیه).
+ * عدد را می‌توان تغییر داد: کمتر = آسان‌تر، بیشتر = سخت‌تر.
+ */
+export const GOAL_CHARS = 70;
+
+/**
+ * شباهت مؤثر برای مسابقه‌ی ۳۵ ثانیه‌ای (۰ تا ۱):
+ *   ۱) تایپ‌شده فقط با «همان مقدار اول متن اصلی» مقایسه می‌شود (نه کل متن)
+ *   ۲) دقت × پوشش: اگر کمتر از GOAL_CHARS نویسه تایپ شود، امتیاز متناسب کم می‌شود
+ *      (تا با تایپ یک حرف سریع، امتیاز کامل نگیرند)
+ */
+export function prefixSimilarity(typed: string, target: string): number {
+  const t = normalizeText(target);
+  const n = normalizeText(typed).slice(0, t.length);
+  if (!t || !n) return 0;
+  const accuracy = Math.max(0, 1 - levenshtein(n, t.slice(0, n.length)) / n.length);
+  const goal = Math.min(GOAL_CHARS, t.length);
+  const coverage = Math.min(1, n.length / goal);
+  return accuracy * coverage;
+}
